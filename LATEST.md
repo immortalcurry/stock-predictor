@@ -1,30 +1,30 @@
-# Your stocks, in plain English: 2026-11-30 close
+# Your stocks, in plain English: 2026-12-02 close
 
-_Updated 2026-12-01 10:07 UTC. Not investment advice._
+_Updated 2026-12-02 16:58 UTC. Not investment advice._
 
 ## The market right now
 
-- **Stock market overall (SPY):** uptrend, +6.2% this week
-- **Chip stocks (SMH):** +12.3% this week
-- **Mood (VIX fear gauge 21):** Nervous
+- **Stock market overall (SPY):** uptrend, +2.8% this week
+- **Chip stocks (SMH):** +6.8% this week
+- **Mood (VIX fear gauge 19):** Normal
 
-> Across ~100 chip and tech stocks since 2011: when a stock was in an **uptrend**, it was higher 3 months later **64%** of the time (middle result +6%). In a **downtrend**: **62%** (middle result +6%). For just the **next week**: 55% vs 54%. **So the trend label tells you where a stock has been, not where it's going:** in this group, up- and downtrends were followed by similar results. Use it to understand the situation, not as a buy or sell signal. These companies were mostly big winners, which makes dips look better in hindsight than they will always be.
+> Across ~100 chip and tech stocks since 2011: when a stock was in an **uptrend**, it was higher 3 months later **63%** of the time (middle result +6%). In a **downtrend**: **62%** (middle result +6%). For just the **next week**: 55% vs 54%. **So the trend label tells you where a stock has been, not where it's going:** in this group, up- and downtrends were followed by similar results. Use it to understand the situation, not as a buy or sell signal. These companies were mostly big winners, which makes dips look better in hindsight than they will always be.
 
 ## ★ NBIS: 🔴 ⬇ Downtrend, still going
 
-- **Price:** $95.33 · last 5 days: +17.2% (bigger than usual; a normal week for this stock is about ±16%)
-- **Direction (big picture):** downtrend, still going. It has been downtrending for about 5 days (since Nov 2026).
-- **How long it might last:** Past downtrends in these stocks that had already lasted this long went on for about 4 months more (middle case). Chance it's still a downtrend in 1 month: 90%.
-- **Next week:** nobody can reliably call up or down. Likely somewhere between $76.78 and $117.16 (4 times out of 5).
+- **Price:** $101.19 · last 5 days: +15.9% (a normal-sized move; a normal week for this stock is about ±16%)
+- **Direction (big picture):** downtrend, still going. It has been downtrending for about 1 week (since Nov 2026).
+- **How long it might last:** Past downtrends in these stocks that had already lasted this long went on for about 4 months more (middle case). Chance it's still a downtrend in 1 month: 89%.
+- **Next week:** nobody can reliably call up or down. Likely somewhere between $79.32 and $127.55 (4 times out of 5).
 - **How wild:** Very wild. A 10% swing can happen in about 2 days.
-- **Next earnings report:** in about 3 months (around Feb 11).
+- **Next earnings report:** in about 2 months (around Feb 11).
 
 ## ★ CRWV: 🔴 ⬇ Downtrend, still going
 
-- **Price:** $47.96 · last 5 days: +21.4% (bigger than usual; a normal week for this stock is about ±15%)
+- **Price:** $51.80 · last 5 days: +21.6% (bigger than usual; a normal week for this stock is about ±15%)
 - **Direction (big picture):** downtrend, still going. It has been downtrending for about 4 months (since Jul 2026).
 - **How long it might last:** Past downtrends in these stocks that had already lasted this long went on for about 4 months more (middle case). Chance it's still a downtrend in 1 month: 84%.
-- **Next week:** nobody can reliably call up or down. Likely somewhere between $39.03 and $56.88 (4 times out of 5).
+- **Next week:** nobody can reliably call up or down. Likely somewhere between $41.00 and $62.81 (4 times out of 5).
 - **How wild:** Very wild. A 10% swing can happen in about 2 days.
 - **Next earnings report:** in about 3 months (around Feb 26).
 - _Newer stock: less history, so treat everything here as rougher._
@@ -33,35 +33,35 @@ _Updated 2026-12-01 10:07 UTC. Not investment advice._
 
 | Stock | Direction | For how long | Last 5 days | How wild | Earnings |
 |---|---|---|---|---|---|
-| **AAPL** | 🟢 ⬆ Uptrend, still going | about 15 months | +3.3% | Calm | in about 2 months |
-| **AMD** | 🟢 ⬆ Uptrend, but dipping right now | about 17 months | +0.8% | Wild | in about 2 months |
-| **AMZN** | 🟢 ⬆ Uptrend, still going | about 7 months | +4.8% | Normal | in about 2 months |
-| **ANET** | 🟢 ⬆ Uptrend, but dipping right now | about 16 months | +8.7% | Wild | in about 2 months |
-| **DELL** | 🟢 ⬆ Uptrend, but dipping right now | about 8 months | +18.1% | Very wild | in about 3 months |
-| **META** | 🟢 ⬆ Uptrend, but dipping right now | about 8 weeks | +13.0% | Normal | in about 2 months |
-| **MRVL** | 🟢 ⬆ Uptrend, but dipping right now | about 13 months | +18.5% | Very wild | in about 2 days ⚠️ |
-| **MSFT** | 🟢 ⬆ Uptrend, but dipping right now | about 3 months | +0.6% | Normal | in about 2 months |
-| **MU** | 🟢 ⬆ Uptrend, but dipping right now | about 17 months | +16.1% | Very wild | in about 3 weeks |
-| **QCOM** | 🟢 ⬆ Uptrend, but dipping right now | about 6 months | +13.9% | Wild | in about 2 months |
-| **SMCI** | 🟢 ⬆ Uptrend, but dipping right now | about 3 months | +9.8% | Very wild | in about 2 months |
-| **SNDK** | 🟢 ⬆ Uptrend, but dipping right now | about 12 months | -19.4% | Very wild | in about 3 months |
-| **TSM** | 🟢 ⬆ Uptrend, but dipping right now | about 17 months | +14.6% | Normal | in about 7 weeks |
-| **TXN** | 🟢 ⬆ Uptrend, but dipping right now | about 10 months | +7.8% | Normal | in about 2 months |
-| **AMAT** | 🔴 ⬇ Downtrend, still going | about 3 weeks | +9.6% | Wild | in about 3 months |
-| **ARM** | 🔴 ⬇ Downtrend, still going | about 3 days | +12.6% | Very wild | in about 2 months |
-| **ASML** | 🔴 ⬇ Downtrend, still going | about 1 day | +3.9% | Wild | in about 2 months |
-| **AVGO** | 🔴 ⬇ Downtrend, still going | about 6 weeks | +6.5% | Normal | in about 2 weeks |
-| **GOOGL** | 🔴 ⬇ Downtrend, still going | about 4 weeks | +11.3% | Normal | in about 2 months |
-| **INTC** | 🔴 ⬇ Downtrend, still going | about 2 days | +15.4% | Very wild | in about 2 months |
-| **IREN** | 🔴 ⬇ Downtrend, still going | about 4 months | +26.0% | Very wild | in about 2 months |
-| **KLAC** | 🔴 ⬇ Downtrend, still going | about 5 weeks | +15.1% | Wild | in about 2 months |
-| **LRCX** | 🔴 ⬇ Downtrend, still going | about 3 weeks | +8.1% | Wild | in about 2 months |
-| **NVDA** | 🔴 ⬇ Downtrend, still going | about 2 days | +21.5% | Wild | in about 3 months |
-| **ON** | 🔴 ⬇ Downtrend, still going | about 2 months | +12.2% | Wild | in about 2 months |
-| **ORCL** | 🔴 ⬇ Downtrend, still going | about 11 months | +9.1% | Wild | in about 2 weeks |
-| **STX** | 🔴 ⬇ Downtrend, still going | about 5 days | +23.3% | Very wild | in about 2 months |
-| **VRT** | 🔴 ⬇ Downtrend, still going | about 2 months | +13.0% | Wild | in about 2 months |
-| **WDC** | 🔴 ⬇ Downtrend, still going | about 4 weeks | +23.2% | Very wild | in about 2 months |
+| **AAPL** | 🟢 ⬆ Uptrend, still going | about 15 months | -0.8% | Calm | in about 2 months |
+| **AMD** | 🟢 ⬆ Uptrend, but dipping right now | about 17 months | +10.7% | Wild | in about 2 months |
+| **AMZN** | 🟢 ⬆ Uptrend, still going | about 7 months | +4.2% | Normal | in about 2 months |
+| **ANET** | 🟢 ⬆ Uptrend, still going | about 16 months | +16.2% | Wild | in about 2 months |
+| **DELL** | 🟢 ⬆ Uptrend, but dipping right now | about 8 months | +19.0% | Very wild | in about 3 months |
+| **META** | 🟢 ⬆ Uptrend, but dipping right now | about 2 months | +9.3% | Normal | in about 2 months |
+| **MRVL** | 🟢 ⬆ Uptrend, but dipping right now | about 13 months | +14.4% | Very wild | in about 3 months |
+| **MSFT** | 🟢 ⬆ Uptrend, but dipping right now | about 3 months | -4.9% | Normal | in about 2 months |
+| **MU** | 🟢 ⬆ Uptrend, but dipping right now | about 17 months | +15.5% | Very wild | in about 2 weeks |
+| **QCOM** | 🟢 ⬆ Uptrend, but dipping right now | about 6 months | +2.0% | Wild | in about 2 months |
+| **SMCI** | 🟢 ⬆ Uptrend, but dipping right now | about 3 months | +12.5% | Very wild | in about 2 months |
+| **SNDK** | 🟢 ⬆ Uptrend, but dipping right now | about 12 months | -20.8% | Very wild | in about 2 months |
+| **TSM** | 🟢 ⬆ Uptrend, but dipping right now | about 17 months | +6.0% | Normal | in about 6 weeks |
+| **TXN** | 🟢 ⬆ Uptrend, but dipping right now | about 10 months | +10.9% | Normal | in about 2 months |
+| **AMAT** | 🔴 ⬇ Downtrend, still going | about 3 weeks | +2.8% | Wild | in about 2 months |
+| **ARM** | 🔴 ⬇ Downtrend, still going | about 5 days | +8.3% | Very wild | in about 2 months |
+| **ASML** | 🔴 ⬇ Downtrend, still going | about 3 days | -1.9% | Wild | in about 2 months |
+| **AVGO** | 🔴 ⬇ Downtrend, but bouncing right now | about 7 weeks | +12.5% | Normal | in about 6 days |
+| **GOOGL** | 🔴 ⬇ Downtrend, still going | about 5 weeks | +5.1% | Normal | in about 2 months |
+| **INTC** | 🔴 ⬇ Downtrend, still going | about 4 days | +9.6% | Very wild | in about 2 months |
+| **IREN** | 🔴 ⬇ Downtrend, still going | about 4 months | +24.1% | Very wild | in about 2 months |
+| **KLAC** | 🔴 ⬇ Downtrend, still going | about 5 weeks | +10.8% | Wild | in about 2 months |
+| **LRCX** | 🔴 ⬇ Downtrend, still going | about 3 weeks | +1.7% | Wild | in about 2 months |
+| **NVDA** | 🔴 ⬇ Downtrend, still going | about 4 days | -2.5% | Wild | in about 3 months |
+| **ON** | 🔴 ⬇ Downtrend, still going | about 2 months | +14.4% | Wild | in about 2 months |
+| **ORCL** | 🔴 ⬇ Downtrend, still going | about 11 months | -2.5% | Wild | in about 2 weeks |
+| **STX** | 🔴 ⬇ Downtrend, still going | about 1 week | +22.1% | Very wild | in about 2 months |
+| **VRT** | 🔴 ⬇ Downtrend, still going | about 2 months | +14.6% | Wild | in about 2 months |
+| **WDC** | 🔴 ⬇ Downtrend, still going | about 4 weeks | +21.3% | Very wild | in about 2 months |
 
 <details><summary><b>What do these words mean?</b></summary>
 
@@ -75,9 +75,9 @@ _Updated 2026-12-01 10:07 UTC. Not investment advice._
 
 ---
 
-# Details for the curious: model numbers, 2026-11-30 close
+# Details for the curious: model numbers, 2026-12-02 close
 
-_Generated 2026-12-01 10:07 UTC. Covers the next 5 trading days. Model: Logistic regression, trained 2026-11-29._
+_Generated 2026-12-02 16:58 UTC. Covers the next 5 trading days. Model: Logistic regression, trained 2026-11-29._
 
 > **Honesty check on direction (P(up)):** No reliable edge. The model is not distinguishable from a coin flip / simple baselines once you account for noise.
 
@@ -87,75 +87,75 @@ Likely low and high are the 10th and 90th percentiles: the close should land bet
 
 | | Ticker | Last close | Tomorrow: low – high | In 1 week: low | Middle | High |
 |---|---|---|---|---|---|---|
-| ★ | **NBIS** | $95.33 | $85.85 – $101.52 | $76.78 | $97.46 | $117.16 |
-| ★ | **CRWV** | $47.96 | $43.57 – $50.90 | $39.03 | $48.91 | $56.88 |
-|  | **AAPL** | $354.00 | $345.52 – $360.66 | $338.67 | $357.34 | $372.98 |
-|  | **MSFT** | $487.20 | $471.43 – $498.37 | $459.67 | $493.23 | $521.73 |
-|  | **AMZN** | $258.74 | $249.84 – $264.18 | $241.20 | $262.46 | $277.72 |
-|  | **META** | $633.47 | $608.98 – $649.44 | $590.72 | $642.89 | $682.69 |
-|  | **GOOGL** | $295.16 | $284.15 – $302.56 | $276.02 | $298.35 | $316.70 |
-|  | **QCOM** | $170.73 | $161.19 – $177.96 | $153.81 | $174.12 | $188.18 |
-|  | **ASML** | $1,316 | $1,252 – $1,357 | $1,198 | $1,341 | $1,450 |
-|  | **AVGO** | $324.30 | $303.57 – $337.62 | $288.47 | $332.78 | $369.22 |
-|  | **TXN** | $284.44 | $266.22 – $295.37 | $252.31 | $290.77 | $320.09 |
-|  | **SMCI** | $23.78 | $22.18 – $24.80 | $20.88 | $24.35 | $27.24 |
-|  | **TSM** | $365.37 | $342.70 – $379.19 | $322.72 | $372.42 | $411.44 |
-|  | **INTC** | $59.20 | $55.11 – $61.70 | $51.19 | $60.44 | $67.91 |
-|  | **AMD** | $427.78 | $395.53 – $448.22 | $369.92 | $440.25 | $492.37 |
-|  | **ORCL** | $110.44 | $103.70 – $114.64 | $97.89 | $113.40 | $125.28 |
-|  | **ANET** | $182.13 | $169.14 – $190.34 | $159.37 | $185.74 | $204.83 |
-|  | **ON** | $68.29 | $64.23 – $70.97 | $60.70 | $69.58 | $75.86 |
-|  | **SNDK** | $94.39 | $82.44 – $104.62 | $83.44 | $97.82 | $117.57 |
-|  | **AMAT** | $331.63 | $305.67 – $348.35 | $287.66 | $338.44 | $375.44 |
-|  | **ARM** | $171.32 | $158.30 – $179.72 | $145.69 | $176.06 | $196.58 |
-|  | **LRCX** | $198.08 | $181.03 – $208.53 | $168.73 | $202.36 | $231.55 |
-|  | **KLAC** | $145.97 | $134.35 – $153.16 | $125.39 | $148.80 | $166.74 |
-|  | **DELL** | $328.40 | $298.31 – $347.54 | $276.55 | $336.20 | $387.77 |
-|  | **MRVL** | $144.93 | $131.29 – $154.34 | $111.10 | $150.21 | $181.90 |
-|  | **MU** | $690.46 | $624.82 – $732.90 | $573.40 | $712.37 | $830.20 |
-|  | **VRT** | $187.74 | $173.70 – $196.51 | $160.37 | $191.08 | $215.25 |
-|  | **STX** | $563.59 | $512.20 – $595.56 | $471.14 | $573.61 | $665.20 |
-|  | **NVDA** | $152.55 | $139.98 – $160.56 | $128.45 | $156.50 | $177.96 |
-|  | **WDC** | $321.63 | $291.42 – $341.65 | $268.93 | $327.31 | $377.36 |
-|  | **IREN** | $14.89 | $13.11 – $16.14 | $11.82 | $15.22 | $18.75 |
+| ★ | **NBIS** | $101.19 | $91.95 – $111.11 | $79.32 | $99.50 | $127.55 |
+| ★ | **CRWV** | $51.80 | $47.40 – $56.61 | $41.00 | $50.74 | $62.81 |
+|  | **AAPL** | $351.16 | $344.11 – $358.52 | $334.62 | $351.94 | $370.63 |
+|  | **MSFT** | $471.83 | $459.16 – $485.62 | $441.42 | $473.18 | $506.57 |
+|  | **GOOGL** | $293.26 | $283.95 – $303.01 | $270.20 | $293.77 | $318.65 |
+|  | **META** | $644.53 | $623.20 – $666.88 | $593.33 | $646.00 | $702.77 |
+|  | **ORCL** | $106.81 | $101.30 – $112.74 | $93.27 | $106.91 | $123.05 |
+|  | **ASML** | $1,311 | $1,252 – $1,375 | $1,167 | $1,311 | $1,481 |
+|  | **AMZN** | $262.82 | $254.57 – $271.65 | $242.63 | $263.40 | $285.25 |
+|  | **INTC** | $60.05 | $56.08 – $64.24 | $50.14 | $59.68 | $71.27 |
+|  | **QCOM** | $168.21 | $160.52 – $176.48 | $149.59 | $168.06 | $188.59 |
+|  | **TSM** | $370.22 | $348.62 – $393.04 | $316.93 | $368.81 | $427.11 |
+|  | **AMAT** | $332.96 | $310.37 – $355.46 | $280.07 | $330.44 | $387.08 |
+|  | **SMCI** | $25.45 | $23.78 – $27.14 | $21.56 | $25.28 | $29.81 |
+|  | **LRCX** | $199.47 | $184.77 – $214.85 | $162.90 | $197.75 | $238.17 |
+|  | **ARM** | $174.90 | $162.43 – $187.97 | $144.02 | $173.30 | $206.65 |
+|  | **AVGO** | $338.73 | $320.10 – $358.42 | $292.01 | $338.03 | $392.30 |
+|  | **NVDA** | $151.51 | $139.62 – $164.06 | $123.67 | $149.27 | $182.83 |
+|  | **TXN** | $286.62 | $270.65 – $303.48 | $247.85 | $285.86 | $329.71 |
+|  | **ANET** | $195.86 | $183.89 – $207.84 | $167.83 | $194.81 | $225.24 |
+|  | **ON** | $70.36 | $66.29 – $74.62 | $60.51 | $70.10 | $80.94 |
+|  | **KLAC** | $148.08 | $138.00 – $158.72 | $123.03 | $147.06 | $173.91 |
+|  | **MU** | $727.48 | $668.29 – $794.40 | $576.28 | $723.27 | $889.21 |
+|  | **DELL** | $351.27 | $323.52 – $380.06 | $288.08 | $346.56 | $420.37 |
+|  | **MRVL** | $150.49 | $138.43 – $163.54 | $122.41 | $148.90 | $180.19 |
+|  | **AMD** | $457.60 | $423.41 – $493.03 | $379.54 | $453.83 | $539.55 |
+|  | **VRT** | $199.25 | $184.95 – $214.55 | $163.36 | $197.60 | $235.76 |
+|  | **STX** | $589.00 | $543.85 – $637.81 | $474.79 | $583.24 | $709.00 |
+|  | **WDC** | $332.25 | $307.05 – $359.44 | $267.66 | $329.13 | $399.63 |
+|  | **IREN** | $16.07 | $14.55 – $17.72 | $12.38 | $15.79 | $20.38 |
+|  | **SNDK** | $87.59 | $80.40 – $96.23 | $70.12 | $86.67 | $108.28 |
 
 ## Direction and ranking
 
 | | Ticker | P(up) 1 wk | Range 1 wk | P(beats peers) 1 wk | P(beats peers) 1 mo | Earnings in week | Note |
 |---|---|---|---|---|---|---|---|
-| ★ | **NBIS** | 41% | -19.5% to +22.9% | 48% | 45% | no | lean down (model has no proven edge) |
-| ★ | **CRWV** | 43% | -18.6% to +18.6% | 44% | 44% | no | lean down (model has no proven edge); limited history |
-|  | **AAPL** | 61% | -4.3% to +5.4% | 51% | 49% | no | lean up (model has no proven edge) |
-|  | **MSFT** | 60% | -5.7% to +7.1% | 52% | 49% | no | lean up (model has no proven edge) |
-|  | **AMZN** | 58% | -6.8% to +7.3% | 50% | 47% | no | lean up (model has no proven edge) |
-|  | **META** | 57% | -6.7% to +7.8% | 48% | 46% | no | lean up (model has no proven edge) |
-|  | **GOOGL** | 55% | -6.5% to +7.3% | 47% | 46% | no | slight lean up (model has no proven edge) |
-|  | **QCOM** | 55% | -9.9% to +10.2% | 48% | 46% | no | slight lean up (model has no proven edge) |
-|  | **ASML** | 55% | -9.0% to +10.2% | 50% | 48% | no | slight lean up (model has no proven edge) |
-|  | **AVGO** | 53% | -11.0% to +13.9% | 49% | 49% | no | slight lean up (model has no proven edge) |
-|  | **TXN** | 53% | -11.3% to +12.5% | 48% | 46% | no | coin flip (model has no proven edge) |
-|  | **SMCI** | 53% | -12.2% to +14.6% | 50% | 49% | no | coin flip (model has no proven edge) |
-|  | **TSM** | 53% | -11.7% to +12.6% | 49% | 47% | no | coin flip (model has no proven edge) |
-|  | **INTC** | 52% | -13.5% to +14.7% | 48% | 49% | no | coin flip (model has no proven edge) |
-|  | **AMD** | 52% | -13.5% to +15.1% | 51% | 49% | no | coin flip (model has no proven edge) |
-|  | **ORCL** | 52% | -11.4% to +13.4% | 49% | 49% | no | coin flip (model has no proven edge) |
-|  | **ANET** | 52% | -12.5% to +12.5% | 48% | 45% | no | coin flip (model has no proven edge) |
-|  | **ON** | 52% | -11.1% to +11.1% | 47% | 46% | no | coin flip (model has no proven edge) |
-|  | **SNDK** | 51% | -11.6% to +24.5% | 52% | 49% | no | coin flip (model has no proven edge); limited history; STALE data |
-|  | **AMAT** | 51% | -13.3% to +13.2% | 48% | 47% | no | coin flip (model has no proven edge) |
-|  | **ARM** | 51% | -15.0% to +14.7% | 48% | 48% | no | coin flip (model has no proven edge) |
-|  | **LRCX** | 50% | -14.8% to +16.9% | 48% | 47% | no | coin flip (model has no proven edge) |
-|  | **KLAC** | 49% | -14.1% to +14.2% | 46% | 45% | no | coin flip (model has no proven edge) |
-|  | **DELL** | 49% | -15.8% to +18.1% | 48% | 46% | no | coin flip (model has no proven edge) |
-|  | **MRVL** | 48% | -23.3% to +25.5% | 50% | 48% | YES | coin flip (model has no proven edge); earnings this week: bigger move likely |
-|  | **MU** | 48% | -17.0% to +20.2% | 48% | 49% | no | coin flip (model has no proven edge) |
-|  | **VRT** | 47% | -14.6% to +14.7% | 47% | 44% | no | coin flip (model has no proven edge) |
-|  | **STX** | 46% | -16.4% to +18.0% | 45% | 45% | no | slight lean down (model has no proven edge) |
-|  | **NVDA** | 45% | -15.8% to +16.7% | 45% | 44% | no | slight lean down (model has no proven edge) |
-|  | **WDC** | 44% | -16.4% to +17.3% | 44% | 44% | no | slight lean down (model has no proven edge) |
-|  | **IREN** | 36% | -20.6% to +25.9% | 43% | 43% | no | lean down (model has no proven edge) |
+| ★ | **NBIS** | 44% | -21.6% to +26.0% | 47% | 47% | no | slight lean down (model has no proven edge) |
+| ★ | **CRWV** | 44% | -20.8% to +21.3% | 46% | 45% | no | lean down (model has no proven edge); limited history |
+|  | **AAPL** | 56% | -4.7% to +5.5% | 50% | 49% | no | lean up (model has no proven edge) |
+|  | **MSFT** | 56% | -6.4% to +7.4% | 51% | 49% | no | lean up (model has no proven edge) |
+|  | **GOOGL** | 55% | -7.9% to +8.7% | 47% | 47% | no | slight lean up (model has no proven edge) |
+|  | **META** | 54% | -7.9% to +9.0% | 47% | 46% | no | slight lean up (model has no proven edge) |
+|  | **ORCL** | 54% | -12.7% to +15.2% | 52% | 52% | no | slight lean up (model has no proven edge) |
+|  | **ASML** | 54% | -11.0% to +12.9% | 50% | 48% | no | slight lean up (model has no proven edge) |
+|  | **AMZN** | 54% | -7.7% to +8.5% | 48% | 47% | no | slight lean up (model has no proven edge) |
+|  | **INTC** | 53% | -16.5% to +18.7% | 48% | 50% | no | slight lean up (model has no proven edge) |
+|  | **QCOM** | 52% | -11.1% to +12.1% | 48% | 46% | no | coin flip (model has no proven edge) |
+|  | **TSM** | 52% | -14.4% to +15.4% | 48% | 48% | no | coin flip (model has no proven edge) |
+|  | **AMAT** | 51% | -15.9% to +16.3% | 49% | 48% | no | coin flip (model has no proven edge) |
+|  | **SMCI** | 51% | -15.3% to +17.1% | 47% | 49% | no | coin flip (model has no proven edge) |
+|  | **LRCX** | 50% | -18.3% to +19.4% | 49% | 49% | no | coin flip (model has no proven edge) |
+|  | **ARM** | 50% | -17.7% to +18.2% | 47% | 48% | no | coin flip (model has no proven edge) |
+|  | **AVGO** | 50% | -13.8% to +15.8% | 47% | 48% | no | coin flip (model has no proven edge) |
+|  | **NVDA** | 49% | -18.4% to +20.7% | 49% | 48% | no | coin flip (model has no proven edge) |
+|  | **TXN** | 49% | -13.5% to +15.0% | 46% | 45% | no | coin flip (model has no proven edge) |
+|  | **ANET** | 49% | -14.3% to +15.0% | 45% | 44% | no | coin flip (model has no proven edge) |
+|  | **ON** | 48% | -14.0% to +15.0% | 45% | 45% | no | coin flip (model has no proven edge) |
+|  | **KLAC** | 48% | -16.9% to +17.4% | 46% | 46% | no | coin flip (model has no proven edge) |
+|  | **MU** | 48% | -20.8% to +22.2% | 48% | 50% | no | coin flip (model has no proven edge) |
+|  | **DELL** | 48% | -18.0% to +19.7% | 47% | 46% | no | coin flip (model has no proven edge) |
+|  | **MRVL** | 48% | -18.7% to +19.7% | 47% | 48% | no | coin flip (model has no proven edge) |
+|  | **AMD** | 47% | -17.1% to +17.9% | 47% | 47% | no | coin flip (model has no proven edge) |
+|  | **VRT** | 46% | -18.0% to +18.3% | 45% | 44% | no | slight lean down (model has no proven edge) |
+|  | **STX** | 45% | -19.4% to +20.4% | 44% | 44% | no | slight lean down (model has no proven edge) |
+|  | **WDC** | 44% | -19.4% to +20.3% | 43% | 43% | no | slight lean down (model has no proven edge) |
+|  | **IREN** | 38% | -23.0% to +26.8% | 45% | 46% | no | lean down (model has no proven edge) |
+|  | **SNDK** | 31% | -19.9% to +23.6% | 53% | 50% | no | lean down (model has no proven edge); limited history |
 
-Average P(up) across all stocks: **51%**.
+Average P(up) across all stocks: **49%**.
 
 **How much to trust "beats peers"** (chance the stock does better than the typical stock among ~100 chip/tech names):
 
@@ -169,13 +169,13 @@ Average P(up) across all stocks: **51%**.
 
 | Measure | Model | Benchmark |
 |---|---|---|
-| Tomorrow's close inside the predicted range | 83% | 80% target (n=271) |
-| 1-week close inside the predicted range | 73% | 80% target (n=180) |
-| 1-week direction accuracy | 43.9% | 27.8% (always guess up) |
-| Brier score (lower = better) | 0.2590 | 0.2500 (always say 50%) |
+| Tomorrow's close inside the predicted range | 81% | 80% target (n=301) |
+| 1-week close inside the predicted range | 79% | 80% target (n=239) |
+| 1-week direction accuracy | 51.5% | 41.0% (always guess up) |
+| Brier score (lower = better) | 0.2473 | 0.2500 (always say 50%) |
 | "Beats peers" accuracy (1 week) | 39.3% | 50% (coin flip) |
-| CRWV: direction right / in range | 33% / 83% | n=6 |
-| NBIS: direction right / in range | 33% / 50% | n=6 |
+| CRWV: direction right / in range | 43% / 86% | n=7 |
+| NBIS: direction right / in range | 38% / 62% | n=8 |
 
-_About 2.0 weeks of scored data. Daily predictions overlap and stocks move together, so this is far fewer independent tests than the row count suggests. Too early to judge. Keep waiting._
+_About 2.2 weeks of scored data. Daily predictions overlap and stocks move together, so this is far fewer independent tests than the row count suggests. Too early to judge. Keep waiting._
 <!-- SCORE END -->
