@@ -1,8 +1,8 @@
 {
   "primary_name": "Logistic regression",
-  "trained_through": "2026-11-19",
-  "trained_on": "2026-11-29",
-  "cqr_adj": 0.11804676503499817,
+  "trained_through": "2026-11-27",
+  "trained_on": "2026-12-06",
+  "cqr_adj": 0.11846386333739489,
   "short_history": [
     "CRWV",
     "SNDK"
@@ -12,70 +12,70 @@
     "direction": [
       {
         "model": "Baseline: always up",
-        "accuracy": 0.5588323150033945,
+        "accuracy": 0.5594228424332747,
         "auc": 0.5,
-        "brier": 0.24691999594638148
+        "brier": 0.246888685024697
       },
       {
         "model": "Baseline: last week repeats",
-        "accuracy": 0.5005431093007467,
-        "auc": 0.4935229642954287,
-        "brier": 0.4994568906992532
+        "accuracy": 0.4998916136024929,
+        "auc": 0.4929014905364224,
+        "brier": 0.5001083863975071
       },
       {
         "model": "Baseline: historical average",
-        "accuracy": 0.558194161575017,
-        "auc": 0.5053087871448418,
-        "brier": 0.24690530366570348
+        "accuracy": 0.5587183308494784,
+        "auc": 0.5049532410964698,
+        "brier": 0.24686242433233238
       },
       {
         "model": "Logistic regression",
-        "accuracy": 0.5392396469789545,
-        "auc": 0.5079944381544177,
-        "brier": 0.24952987649413952
+        "accuracy": 0.5395339384907194,
+        "auc": 0.5088961373383807,
+        "brier": 0.24940502435834594
       },
       {
         "model": "LightGBM",
-        "accuracy": 0.5408282416836389,
-        "auc": 0.49675289024558555,
-        "brier": 0.25120711781604893
+        "accuracy": 0.543002303210947,
+        "auc": 0.4978658577462314,
+        "brier": 0.250920743578288
       }
     ],
     "range": [
       {
         "model": "Baseline (volatility only)",
-        "coverage": 0.7969585879158181,
-        "median_width": 0.13083593316267172,
-        "pinball": 0.015443910013102732
+        "coverage": 0.7971684053651267,
+        "median_width": 0.13102911265228168,
+        "pinball": 0.015474137055512295
       },
       {
         "model": "LightGBM (raw)",
-        "coverage": 0.7607739307535641,
-        "median_width": 0.11500984373135106,
-        "pinball": 0.015284549232111541
+        "coverage": 0.7604254166102155,
+        "median_width": 0.11491039610261755,
+        "pinball": 0.015291900733194216
       },
       {
         "model": "LightGBM (calibrated)",
-        "coverage": 0.7910386965376782,
-        "median_width": 0.12439407957516108,
+        "coverage": 0.7916000541931988,
+        "median_width": 0.12453983848903064,
         "pinball": NaN
       }
     ],
     "range_1d": [
       {
         "model": "Baseline (volatility only)",
-        "coverage": 0.7972437202987102,
-        "median_width": 0.055623377514835426
+        "coverage": 0.7973716298604525,
+        "median_width": 0.05572937200610754
       },
       {
         "model": "LightGBM (raw)",
-        "coverage": 0.7819144602851323,
-        "median_width": 0.05107582189214954
+        "coverage": 0.781791085218805,
+        "median_width": 0.05119155606899269
       },
       {
         "model": "LightGBM (calibrated)",
-        "coverage": 0.7918533604887984,
-        "median_width": 0.052535534070531145
+        "coverage": 0.7922639208779299,
+        "median_width": 0.05267921685139165
       }
     ],
     "experiments": {
@@ -84,27 +84,27 @@
         "best": "p_logit",
         "dev": {
           "n": 59118,
-          "accuracy": 0.5425082039311208,
+          "accuracy": 0.5421360668493521,
           "naive": 0.5628065902094117,
-          "auc": 0.5073331180242187,
-          "auc_lo": 0.4898573939733216,
-          "auc_hi": 0.5213842492393188,
-          "ic": 0.018147843749696885,
-          "ic_t": 2.0962641095165098,
-          "top_excess": -0.04092563552070835,
-          "top_sharpe": -0.28256821763283374
+          "auc": 0.5082873000132826,
+          "auc_lo": 0.4900266004401386,
+          "auc_hi": 0.5225567476536055,
+          "ic": 0.016269161553396864,
+          "ic_t": 1.8862151735601338,
+          "top_excess": -0.06531759846885743,
+          "top_sharpe": -0.4450062580812314
         },
         "exam": {
-          "n": 14532,
-          "accuracy": 0.525942747041013,
-          "naive": 0.5426644646297826,
-          "auc": 0.5071337428045709,
-          "auc_lo": 0.48007042915295695,
-          "auc_hi": 0.5293193496200052,
-          "ic": -0.001695892513208917,
-          "ic_t": -0.10886050084137662,
-          "top_excess": -0.1151197805311611,
-          "top_sharpe": -0.43089481006741887
+          "n": 14692,
+          "accuracy": 0.529063435883474,
+          "naive": 0.5458072420364825,
+          "auc": 0.508954166568322,
+          "auc_lo": 0.4828448300772364,
+          "auc_hi": 0.536141132863111,
+          "ic": -0.005294860065677015,
+          "ic_t": -0.27514564905554983,
+          "top_excess": -0.13357893012948485,
+          "top_sharpe": -0.5226752649640976
         },
         "level": "no_edge",
         "label": "No edge"
@@ -114,27 +114,27 @@
         "best": "p_logit",
         "dev": {
           "n": 59118,
-          "accuracy": 0.5126357454582361,
-          "naive": 0.509929293954464,
-          "auc": 0.5192305988072828,
-          "auc_lo": 0.512026720203844,
-          "auc_hi": 0.5267649512837469,
-          "ic": 0.047570051261618014,
-          "ic_t": 5.48058561864327,
-          "top_excess": 0.1547868479150891,
-          "top_sharpe": 0.8007562420631398
+          "accuracy": 0.5124327615954531,
+          "naive": 0.5090158665719409,
+          "auc": 0.5189186874851159,
+          "auc_lo": 0.5108642515452032,
+          "auc_hi": 0.5261180109796476,
+          "ic": 0.048001040029709056,
+          "ic_t": 5.586205821428505,
+          "top_excess": 0.16522230536320207,
+          "top_sharpe": 0.8665509328482133
         },
         "exam": {
-          "n": 14532,
-          "accuracy": 0.4993806771263419,
-          "naive": 0.5088769611890999,
-          "auc": 0.5080673305592669,
-          "auc_lo": 0.4934927141560668,
-          "auc_hi": 0.5246757390791468,
-          "ic": 0.01971342449360661,
-          "ic_t": 0.9617526984389496,
-          "top_excess": 0.06978163793617902,
-          "top_sharpe": 0.2399125420540018
+          "n": 14692,
+          "accuracy": 0.500544514021236,
+          "naive": 0.5130683365096651,
+          "auc": 0.5099391857696421,
+          "auc_lo": 0.4957728886823141,
+          "auc_hi": 0.5282913086476011,
+          "ic": 0.022962428533530314,
+          "ic_t": 1.1335417949664883,
+          "top_excess": 0.12831797963502398,
+          "top_sharpe": 0.42692845727744055
         },
         "level": "confirmed",
         "label": "Small edge: passed development AND the final exam"
@@ -144,27 +144,27 @@
         "best": "p_logit",
         "dev": {
           "n": 59118,
-          "accuracy": 0.5671538279373457,
+          "accuracy": 0.5671707432592442,
           "naive": 0.6105077979633953,
-          "auc": 0.5058080699006762,
-          "auc_lo": 0.466079882766015,
-          "auc_hi": 0.5370781136720422,
-          "ic": 0.012100976325631337,
-          "ic_t": 0.807526205511941,
-          "top_excess": -0.05900469174088527,
-          "top_sharpe": -0.4190141562326022
+          "auc": 0.5063427268428418,
+          "auc_lo": 0.4688359391158482,
+          "auc_hi": 0.5391771863939738,
+          "ic": 0.009681469332255575,
+          "ic_t": 0.5991619423459473,
+          "top_excess": -0.055996295098548844,
+          "top_sharpe": -0.3842139829814975
         },
         "exam": {
-          "n": 14067,
-          "accuracy": 0.5659344565294662,
-          "naive": 0.5707684652022464,
-          "auc": 0.5100067860167872,
-          "auc_lo": 0.45314413483151617,
-          "auc_hi": 0.5810017230188694,
-          "ic": -0.013934623241877556,
-          "ic_t": -0.1610727970583113,
-          "top_excess": 0.07912726953735522,
-          "top_sharpe": 0.2887166904271233
+          "n": 14227,
+          "accuracy": 0.5609756097560976,
+          "naive": 0.5684262318127504,
+          "auc": 0.502809270035272,
+          "auc_lo": 0.43935437311049746,
+          "auc_hi": 0.5732504477856393,
+          "ic": -0.01467563637337109,
+          "ic_t": -0.19246619806673185,
+          "top_excess": 0.10914857316477114,
+          "top_sharpe": 0.39733491716896396
         },
         "level": "no_edge",
         "label": "No edge"
@@ -174,27 +174,27 @@
         "best": "p_logit",
         "dev": {
           "n": 59118,
-          "accuracy": 0.5163402009540241,
-          "naive": 0.5160018945160526,
-          "auc": 0.5235801152070827,
-          "auc_lo": 0.5118904767939184,
-          "auc_hi": 0.5335691701567563,
-          "ic": 0.06098077518168816,
-          "ic_t": 3.869529512725491,
-          "top_excess": -0.012625421070907217,
-          "top_sharpe": -0.07311020309548687
+          "accuracy": 0.5158158259751683,
+          "naive": 0.5154098582496025,
+          "auc": 0.522880842780796,
+          "auc_lo": 0.5113248075333732,
+          "auc_hi": 0.5344136167072029,
+          "ic": 0.059445495519604145,
+          "ic_t": 3.9339041977240115,
+          "top_excess": -0.007184601361951976,
+          "top_sharpe": -0.04060004606990635
         },
         "exam": {
-          "n": 14067,
-          "accuracy": 0.48069950949029644,
-          "naive": 0.5249875595365039,
-          "auc": 0.486840949634392,
-          "auc_lo": 0.4669109068649964,
-          "auc_hi": 0.5100426461564262,
-          "ic": -0.019980312740918892,
-          "ic_t": -0.795068971038501,
-          "top_excess": 0.6574583016482526,
-          "top_sharpe": 1.6894336730260289
+          "n": 14227,
+          "accuracy": 0.475996344977859,
+          "naive": 0.5270963660645251,
+          "auc": 0.48401094779343545,
+          "auc_lo": 0.4599854013112278,
+          "auc_hi": 0.5097342889783036,
+          "ic": -0.027501944290666824,
+          "ic_t": -0.8428061392451758,
+          "top_excess": 0.491207174626695,
+          "top_sharpe": 1.2218343916749137
         },
         "level": "failed_exam",
         "label": "Looked good in development, FAILED the final exam"
@@ -205,10 +205,10 @@
     "level": "no_edge",
     "headline": "No reliable edge. The model is not distinguishable from a coin flip / simple baselines once you account for noise.",
     "details": [
-      "Out-of-sample accuracy 53.9% vs 55.9% for simply guessing 'up' every time (difference -2.0%, 90% range -2.9% to -0.9%).",
-      "ROC AUC 0.508 (0.5 = no skill; 90% range 0.493-0.523); best simple baseline AUC 0.505.",
+      "Out-of-sample accuracy 54.0% vs 55.9% for simply guessing 'up' every time (difference -2.0%, 90% range -2.9% to -1.0%).",
+      "ROC AUC 0.509 (0.5 = no skill; 90% range 0.495-0.527); best simple baseline AUC 0.505.",
       "The 10-90% range caught the actual move 79% of the time after calibration (target 80%).",
-      "Backtest after costs: 46.8%/yr (Sharpe 1.36) vs 39.2%/yr (Sharpe 1.24) for just holding all the stocks. The rule beat that on risk-adjusted terms."
+      "Backtest after costs: 52.6%/yr (Sharpe 1.48) vs 40.9%/yr (Sharpe 1.27) for just holding all the stocks. The rule beat that on risk-adjusted terms."
     ]
   }
 }
