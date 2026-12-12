@@ -1,12 +1,10 @@
-# Retrains the model every Sunday, re-runs all walk-forward tests, rebuilds the
+# Runs only when you press "Run workflow". Retrains the short-term model, re-runs all walk-forward tests, rebuilds the
 # report, commits the results, and publishes the report to GitHub Pages.
-# You can also run it any time: Actions tab -> "Weekly retrain" -> Run workflow.
-name: Weekly retrain
+# On your phone: Actions tab -> "Full retrain and test report" -> Run workflow (takes 30-60 min).
+name: Full retrain and test report
 
 on:
-  schedule:
-    - cron: "17 14 * * 0"     # Sundays 14:17 UTC (about 9-10 AM Eastern)
-  workflow_dispatch:           # adds a "Run workflow" button
+  workflow_dispatch:           # runs only when you press "Run workflow"
 
 permissions:
   contents: write              # needed to commit the new model + report
@@ -33,7 +31,9 @@ jobs:
       # Keep earnings dates between runs (fewer Yahoo requests, less rate-limiting).
       - uses: actions/cache@v4
         with:
-          path: data/cache/earnings
+          path: |
+            data/cache/earnings
+            data/cache/fundamentals
           key: earnings-${{ github.run_id }}
           restore-keys: earnings-
 

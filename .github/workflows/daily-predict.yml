@@ -1,14 +1,9 @@
-# Runs after each US market close: makes predictions, appends them to
-# paper_log.csv, scores old predictions, and commits LATEST.md + the log.
-name: Daily predictions
+# Runs ONLY when you press "Run workflow" (the Refresh button on your page): updates the
+# checkup, predictions and paper_log.csv, then republishes the phone page.
+name: Refresh my stocks
 
 on:
-  schedule:
-    # GitHub cron uses UTC and doesn't know about daylight saving time.
-    # 21:30 UTC = 4:30 PM Eastern in winter (EST) and 5:30 PM in summer (EDT).
-    # GitHub often starts scheduled jobs 5-30 minutes late; that's normal.
-    - cron: "30 21 * * 1-5"
-  workflow_dispatch:
+  workflow_dispatch:           # runs only when you press "Run workflow"
 
 permissions:
   contents: write
@@ -35,11 +30,13 @@ jobs:
       # Keep earnings dates between runs (fewer Yahoo requests, less rate-limiting).
       - uses: actions/cache@v4
         with:
-          path: data/cache/earnings
+          path: |
+            data/cache/earnings
+            data/cache/fundamentals
           key: earnings-${{ github.run_id }}
           restore-keys: earnings-
 
-      - name: Train first if there is no model yet (or it is from an older version)
+      - name: Retrain the short-term model if it is missing, outdated or over 30 days old
         run: |
           if ! python predict.py --check-model; then python train.py; fi
 

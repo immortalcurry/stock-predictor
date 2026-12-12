@@ -29,6 +29,11 @@ extra_training = [
   "ETN", "PWR",
 ]
 
+[app]
+# Your GitHub repo (owner/name). The "Refresh now" button on the page opens its run screen.
+repo = "immortalcurry/stock-predictor"
+retrain_after_days = 30       # the short-term model is retrained when older than this
+
 [context]
 # Market context. These are used as FEATURES only and are never predicted.
 tickers = ["SPY", "QQQ", "SMH", "SOXX", "^VIX"]

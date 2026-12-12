@@ -23,7 +23,7 @@ import pandas as pd
 from stockpred.config import ROOT, load_config
 from stockpred.features import build_panel
 from stockpred.models import predict_all
-from stockpred import simple
+from stockpred import checkup, fundamentals, simple
 
 LOG_PATH = ROOT / "paper_log.csv"
 LOG_COLUMNS = ["logged_at_utc", "asof_date", "ticker", "is_holding", "p_up", "q10", "q50", "q90",
@@ -70,6 +70,10 @@ def main():
     if "quantile_1d" not in b["models"] or b["features"] != FEATURES:
         raise SystemExit("The saved model is from an older version. Run `python train.py` to retrain.")
     if args.check_model:
+        from datetime import date
+        age = (date.today() - date.fromisoformat(b["trained_on"])).days
+        if age > cfg.get("app", {}).get("retrain_after_days", 30):
+            raise SystemExit(f"The model is {age} days old; retraining.")
         print("Model is up to date.")
         return
 
@@ -150,19 +154,31 @@ def main():
 
     # --------------------------------------------------- Simple view (beginners)
     hstats = simple.history_stats(prices, pool)
+    print("Loading company financials, insider trades and fund holdings...")
+    if args.synthetic:
+        funds = fundamentals.synthetic_fundamentals(targets)
+    else:
+        funds = fundamentals.load_fundamentals(targets, cfg["data"]["cache_dir"])
+    peers = checkup.peer_stats(funds)
     future = pd.bdate_range(last_market_day, periods=80)
     cards = [simple.stock_card(r["ticker"], prices[r["ticker"]]["Close"], r, hstats, r["holding"], r["short"],
-                               lambda n: future[min(n, len(future) - 1)].strftime("%b %-d"))
+                               lambda n: future[min(n, len(future) - 1)].strftime("%b %-d"),
+                               funds.get(r["ticker"]), peers)
              for _, r in out.iterrows()]
+    repo = cfg.get("app", {}).get("repo", "")
+    refresh_url = f"https://github.com/{repo}/actions/workflows/daily-predict.yml"
+    for c in cards:
+        if c["holding"]:
+            print(f"  {c['ticker']}: {c['check']['label']}: {c['check']['reason']}")
     # Holdings first, then uptrends before downtrends, newest trends last
     order = {t: i for i, t in enumerate(holdings)}
     cards.sort(key=lambda c: (order.get(c["ticker"], 99), -c.get("trend", 0), c["ticker"]))
     market = simple.market_weather(prices)
-    simple_md = simple.render_markdown(cards, market, hstats, asof, args.synthetic)
+    simple_md = simple.render_markdown(cards, market, hstats, asof, args.synthetic, refresh_url)
     (ROOT / "docs").mkdir(exist_ok=True)
     (ROOT / "docs" / "index.html").write_text(simple.render_html(
-        cards, market, hstats, asof, args.synthetic,
-        f"Direction model verdict: {b['verdict']['headline']}"))
+        cards, market, hstats, asof, args.synthetic, refresh_url,
+        f"Short-term model: {b['verdict']['headline']}"))
     print("Wrote docs/index.html (the phone page)")
 
     # ------------------------------------------------------------ LATEST.md

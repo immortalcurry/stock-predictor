@@ -20,6 +20,8 @@ These averages smooth out daily noise, so the trend only flips every few months.
 import html
 from datetime import datetime, timezone
 
+from .checkup import SELL_RULES, big_money, checkup
+
 import numpy as np
 import pandas as pd
 
@@ -144,7 +146,7 @@ def move_size_word(ret, typical):
 # ----------------------------------------------------------------------------
 # One card per stock
 # ----------------------------------------------------------------------------
-def stock_card(ticker, close, row, hist, holding, short_history, cal_days_to_date):
+def _price_card(ticker, close, row, hist, holding, short_history, cal_days_to_date):
     """Everything the Simple view says about one stock, as a dict."""
     c = close.astype(float)
     price = float(c.iloc[-1])
@@ -223,182 +225,179 @@ def market_weather(prices):
 # ----------------------------------------------------------------------------
 # Rendering
 # ----------------------------------------------------------------------------
-def _card_lines(cd):
-    lines = []
-    lines.append(f"**Price:** {money(cd['price'])} · last 5 days: {cd['ret_5']:+.1%} "
-                 f"({cd['move_word']}; a normal week for this stock is about ±{cd['typical_week']:.0%})")
-    if cd.get("trend"):
-        lines.append(f"**Direction (big picture):** {cd['label'].lower()}. It has been "
-                     f"{'up' if cd['trend'] > 0 else 'down'}trending for {cd['age_text']}.")
-        lines.append(f"**How long it might last:** {cd['how_long']}")
-    else:
-        lines.append(f"**Direction:** {cd['trend_text']}")
-    lines.append(f"**Next week:** nobody can reliably call up or down. Likely somewhere between "
-                 f"{money(cd['low_week'])} and {money(cd['high_week'])} (4 times out of 5).")
-    lines.append(f"**How wild:** {cd['wild']}. A 10% swing can happen in "
-                 f"{human_days(cd['days_for_10pct'])}.")
-    if cd["earn_date"] is not None:
-        soon = " ⚠️ expect a bigger-than-usual move" if cd["earn_days"] <= 5 else ""
-        lines.append(f"**Next earnings report:** in {human_days(cd['earn_days'])} "
-                     f"(around {cd['earn_date']}){soon}.")
-    if cd["short_history"]:
-        lines.append("_Newer stock: less history, so treat everything here as rougher._")
-    return lines
+def stock_card(ticker, close, row, hist, holding, short_history, cal_days_to_date, fund, peers):
+    """Price/trend facts plus the long-term checkup."""
+    card = _price_card(ticker, close, row, hist, holding, short_history, cal_days_to_date)
+    c = close.astype(float)
+    card["price_1y"] = float(c.iloc[-1] / c.iloc[-253] - 1) if len(c) > 253 else None
+    card["name"] = (fund or {}).get("longName") or ticker
+    card["check"] = checkup(fund or {}, peers, card["price_1y"], card.get("trend", 0))
+    hi = (fund or {}).get("fiftyTwoWeekHigh")
+    card["off_high"] = card["price"] / hi - 1 if hi else None
+    return card
+
+
+ICON = {1: "✅", 0: "➖", -1: "⚠️", -2: "❌", None: "❔"}
 
 
 def history_sentence(hist):
     u, d = hist["by_state"][1.0], hist["by_state"][-1.0]
-    gap = u["p_up_quarter"] - d["p_up_quarter"]
-    base = (f"Across ~100 chip and tech stocks since 2011: when a stock was in an **uptrend**, it was higher "
-            f"3 months later **{u['p_up_quarter']:.0%}** of the time (middle result {u['median_quarter']:+.0%}). "
-            f"In a **downtrend**: **{d['p_up_quarter']:.0%}** (middle result {d['median_quarter']:+.0%}). "
-            f"For just the **next week**: {u['p_up_week']:.0%} vs {d['p_up_week']:.0%}. ")
-    if abs(gap) < 0.05:
-        return base + ("**So the trend label tells you where a stock has been, not where it's going:** "
-                       "in this group, up- and downtrends were followed by similar results. Use it to "
-                       "understand the situation, not as a buy or sell signal. These companies were mostly big "
-                       "winners, which makes dips look better in hindsight than they will always be.")
-    better = "uptrends" if gap > 0 else "downtrends"
-    return base + (f"So {better} were followed by somewhat better results, but the gap is modest and "
-                   "nothing here is a guarantee for any one stock.")
+    return (f"Across ~100 chip and tech stocks since 2011, stocks in an uptrend were higher 3 months later "
+            f"{u['p_up_quarter']:.0%} of the time, and stocks in a downtrend {d['p_up_quarter']:.0%}. "
+            f"So the price trend says where a stock has been, not where it's going. That's why the "
+            f"verdicts here are based mainly on the business itself.")
 
 
-def render_markdown(cards, market, hist, asof, synthetic):
+def render_markdown(cards, market, hist, asof, synthetic, refresh_url):
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    L = [f"# Your stocks, in plain English: {asof} close", "",
-         f"_Updated {now}. Not investment advice._", ""]
+    L = [f"# Your long-term stock checkup: {asof} close", "",
+         f"_Updated {now}. Not investment advice. [🔄 Refresh now]({refresh_url}) "
+         f"(tap **Run workflow**, wait ~5 minutes)._", ""]
     if synthetic:
-        L += ["> **SYNTHETIC TEST DATA.** Not real prices.", ""]
-    L += ["## The market right now", "",
-          f"- **Stock market overall (SPY):** {market['spy_trend'].lower()}, {market['spy_week']:+.1%} this week",
-          f"- **Chip stocks (SMH):** {market['chips_week']:+.1%} this week",
-          f"- **Mood (VIX fear gauge {market['vix']:.0f}):** {market['mood']}", "",
-          "> " + history_sentence(hist), ""]
+        L += ["> **SYNTHETIC TEST DATA.** Not real companies.", ""]
+    L += [f"**Market:** {market['spy_trend'].lower()}, {market['spy_week']:+.1%} this week · chips "
+          f"{market['chips_week']:+.1%} · mood: {market['mood']} (VIX {market['vix']:.0f})", ""]
     for cd in [c for c in cards if c["holding"]]:
-        L += [f"## ★ {cd['ticker']}: {cd['arrow']} {cd['label']}", ""]
-        L += [f"- {x}" for x in _card_lines(cd)] + [""]
-    L += ["## Everything else", "",
-          "| Stock | Direction | For how long | Last 5 days | How wild | Earnings |", "|---|---|---|---|---|---|"]
+        ck = cd["check"]
+        L += [f"## ★ {cd['ticker']}: **{ck['label']}**", "",
+              f"{money(cd['price'])} · {cd['arrow']} {cd['label'].lower()} · last 5 days {cd['ret_5']:+.1%}", "",
+              f"**Why:** {ck['reason']}", ""]
+        for a in ck["areas"].values():
+            L.append(f"- {ICON[a['score']]} **{a['title']}** " + " ".join(a["why"]))
+        if ck["watch"]:
+            L.append(f"- 👀 **Watch for:** " + "; ".join(ck["watch"]) + ".")
+        L.append("")
+    L += ["## Everything else", "", "| Stock | Checkup | Trend | Last 5 days |", "|---|---|---|---|"]
     for cd in [c for c in cards if not c["holding"]]:
-        age = cd.get("age_text", "–").split(" (")[0]
-        earn = (f"in {human_days(cd['earn_days'])}" + (" ⚠️" if cd["earn_days"] <= 5 else "")
-                if cd["earn_date"] is not None else "–")
-        L.append(f"| **{cd['ticker']}** | {cd['arrow']} {cd['label']} | {age} | {cd['ret_5']:+.1%} | "
-                 f"{cd['wild']} | {earn} |")
-    L += ["", "<details><summary><b>What do these words mean?</b></summary>", "",
-          "- **Uptrend / downtrend:** whether the stock's average price over the last ~2½ months is above or "
-          "below its average over the last ~10 months. It changes slowly, every few months.",
-          "- **Dipping / bouncing:** a short-term move against the bigger trend. Dips inside an uptrend are common "
-          "and often don't end the uptrend.",
-          "- **Normal week:** how much this stock usually moves in a week. A move bigger than that is "
-          "unusual; a move 2× bigger is rare.",
-          "- **How wild:** Calm (under ±4% a week), Normal (±4–7%), Wild (±7–11%), Very wild (more).",
-          "- **Earnings report:** the company's quarterly results. The stock often jumps or drops a lot "
-          "the next day.", "", "</details>", ""]
+        L.append(f"| **{cd['ticker']}** | {cd['check']['label']} | {cd['arrow']} | {cd['ret_5']:+.1%} |")
+    L += ["", "## Rules of thumb", ""] + [f"- **{q}** {a}" for q, a in SELL_RULES] + [""]
     return L
 
 
 CSS = """
 :root{--bg:#f6f6f4;--card:#fff;--ink:#111;--muted:#5b5a56;--line:#e6e5e1;--up:#0f7a4a;--up-bg:#e5f4ec;
---down:#b3261e;--down-bg:#fbe9e7;--mid:#8a6d00;--mid-bg:#fff4d6;--accent:#2a78d6}
+--down:#b3261e;--down-bg:#fbe9e7;--mid:#8a6d00;--mid-bg:#fff4d6;--blue:#1f5fae;--blue-bg:#e6effb;
+--none:#5b5a56;--none-bg:#ecebe7;--accent:#2a78d6}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#171716;--card:#222220;--ink:#f0efec;
 --muted:#bdbcb3;--line:#36352f;--up:#6fd3a0;--up-bg:#173527;--down:#f2958c;--down-bg:#3c1d1a;--mid:#f0cf6a;
---mid-bg:#3a3014;--accent:#3987e5}}
+--mid-bg:#3a3014;--blue:#8fb8f2;--blue-bg:#1a2b44;--none:#bdbcb3;--none-bg:#2c2b28;--accent:#3987e5}}
 :root[data-theme="dark"]{--bg:#171716;--card:#222220;--ink:#f0efec;--muted:#bdbcb3;--line:#36352f;--up:#6fd3a0;
---up-bg:#173527;--down:#f2958c;--down-bg:#3c1d1a;--mid:#f0cf6a;--mid-bg:#3a3014;--accent:#3987e5}
+--up-bg:#173527;--down:#f2958c;--down-bg:#3c1d1a;--mid:#f0cf6a;--mid-bg:#3a3014;--blue:#8fb8f2;--blue-bg:#1a2b44;
+--none:#bdbcb3;--none-bg:#2c2b28;--accent:#3987e5}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 main{max-width:640px;margin:0 auto;padding:16px 16px 48px}
-h1{font-size:1.35rem;margin:8px 0 2px}h2{font-size:1.05rem;margin:28px 0 10px;color:var(--muted);font-weight:600}
+h1{font-size:1.35rem;margin:8px 0 2px}h2{font-size:.85rem;margin:28px 0 8px;color:var(--muted);font-weight:700;letter-spacing:.04em}
 .sub{color:var(--muted);font-size:.85rem}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
 .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
-.tk{font-size:1.3rem;font-weight:700}.px{font-size:1.1rem;font-weight:600}
-.badge{display:inline-block;border-radius:999px;padding:4px 12px;font-weight:600;font-size:.95rem;margin:8px 0 4px}
-.b-up{background:var(--up-bg);color:var(--up)}.b-down{background:var(--down-bg);color:var(--down)}
-.b-none{background:var(--mid-bg);color:var(--mid)}
-.row{margin:8px 0;font-size:.95rem}.row b{display:block;font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
-.warn{color:var(--mid)}
+.tk{font-size:1.3rem;font-weight:700}.px{font-size:1.1rem;font-weight:600}.nm{color:var(--muted);font-size:.85rem}
+.badge{display:inline-block;border-radius:999px;padding:3px 11px;font-weight:600;font-size:.85rem;margin:4px 4px 4px 0}
+.verdict{font-size:1.05rem;padding:6px 14px}
+.c-up{background:var(--up-bg);color:var(--up)}.c-down{background:var(--down-bg);color:var(--down)}
+.c-mid{background:var(--mid-bg);color:var(--mid)}.c-blue{background:var(--blue-bg);color:var(--blue)}
+.c-none{background:var(--none-bg);color:var(--none)}
+.reason{margin:8px 0 4px;font-weight:500}
+.area{margin:10px 0;font-size:.93rem}.area .t{font-weight:600}
+.row{margin:8px 0;font-size:.93rem}.row b{display:block;font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 .mini{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
-.mini:last-child{border-bottom:0}.mini .tk{font-size:1rem}.mini .r{text-align:right;font-size:.85rem;color:var(--muted);white-space:nowrap}
+.mini .tk{font-size:1rem}.mini .r{text-align:right;font-size:.85rem;color:var(--muted);white-space:nowrap}
 summary.mini{list-style:none}summary.mini::-webkit-details-marker{display:none}
+details{margin:10px 0}summary{cursor:pointer;font-weight:600}
+.refresh{display:block;text-align:center;background:var(--accent);color:#fff;font-weight:700;border-radius:12px;
+padding:14px;text-decoration:none;font-size:1.05rem;margin:14px 0 6px}
 .note{background:var(--card);border-left:4px solid var(--accent);border-radius:8px;padding:12px 14px;font-size:.92rem}
-details{margin:16px 0}summary{cursor:pointer;font-weight:600}
 a{color:var(--accent)}
 """
 
 
-def _badge(cd):
-    cls = "b-up" if cd.get("trend") == 1 else "b-down" if cd.get("trend") == -1 else "b-none"
-    return f"<span class='badge {cls}'>{cd['arrow']} {html.escape(cd['label'])}</span>"
+def _vbadge(ck, big=False):
+    return f"<span class='badge {'verdict ' if big else ''}c-{ck['color']}'>{html.escape(ck['label'])}</span>"
 
 
-def render_html(cards, market, hist, asof, synthetic, model_line):
+def _tbadge(cd):
+    cls = "c-up" if cd.get("trend") == 1 else "c-down" if cd.get("trend") == -1 else "c-none"
+    word = "Uptrend" if cd.get("trend") == 1 else "Downtrend" if cd.get("trend") == -1 else "No trend yet"
+    return f"<span class='badge {cls}'>{cd['arrow']} {word}</span>"
+
+
+def render_html(cards, market, hist, asof, synthetic, refresh_url, model_line):
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     e = html.escape
 
     def full_card(cd):
-        rows = []
+        ck = cd["check"]
+        areas = "".join(f"<div class='area'>{ICON[a['score']]} <span class='t'>{e(a['title'])}</span><br>"
+                        f"{e(' '.join(a['why']))}</div>" for a in ck["areas"].values())
+        watch = (f"<div class='area'>👀 <span class='t'>Watch for</span><br>{e('; '.join(ck['watch']))}.</div>"
+                 if ck["watch"] else "")
+        price_rows = []
         if cd.get("trend"):
-            rows.append(("Which way (big picture)",
-                         f"{'Up' if cd['trend'] > 0 else 'Down'}trending for {e(cd['age_text'])}."))
-            rows.append(("How long it might last", e(cd["how_long"])))
-        else:
-            rows.append(("Which way", e(cd["trend_text"])))
-        rows.append(("Last 5 days", f"{cd['ret_5']:+.1%}: {e(cd['move_word'])} "
-                                    f"(a normal week is about ±{cd['typical_week']:.0%})"))
-        rows.append(("Next week", f"Nobody can reliably call it. Likely between <b style='display:inline;font-size:inherit;"
-                                  f"color:inherit;text-transform:none'>{money(cd['low_week'])}</b> and "
-                                  f"<b style='display:inline;font-size:inherit;color:inherit;text-transform:none'>"
-                                  f"{money(cd['high_week'])}</b> (4 times out of 5)."))
-        rows.append(("How wild", f"{cd['wild']}: a 10% swing can happen in {human_days(cd['days_for_10pct'])}."))
+            price_rows.append(("Price trend", f"{e(cd['label'])}, for {e(cd['age_text'])}."))
+        if cd.get("price_1y") is not None:
+            price_rows.append(("Past year", f"{cd['price_1y']:+.0%}"
+                               + (f" · {cd['off_high']:+.0%} from its 52-week high" if cd.get("off_high") is not None else "")))
+        price_rows.append(("Last 5 days", f"{cd['ret_5']:+.1%}: {e(cd['move_word'])} "
+                                          f"(a normal week is about ±{cd['typical_week']:.0%})"))
+        price_rows.append(("Next week", f"Nobody can reliably call it. Likely {money(cd['low_week'])} to "
+                                        f"{money(cd['high_week'])} (4 times out of 5)."))
+        price_rows.append(("How wild", f"{cd['wild']}: a 10% swing can happen in {human_days(cd['days_for_10pct'])}."))
         if cd["earn_date"] is not None:
-            w = " <span class='warn'>⚠️ expect a big move</span>" if cd["earn_days"] <= 5 else ""
-            rows.append(("Next earnings", f"In {human_days(cd['earn_days'])} (around {cd['earn_date']}){w}"))
-        extra = "<div class='row sub'>Newer stock: less history, so treat this as rougher.</div>" if cd["short_history"] else ""
+            price_rows.append(("Next earnings report", f"In {human_days(cd['earn_days'])} (around {cd['earn_date']})"
+                                                     + (" ⚠️ expect a big move" if cd["earn_days"] <= 5 else "")))
+        prices = "".join(f"<div class='row'><b>{k}</b>{v}</div>" for k, v in price_rows)
+        short = "<div class='row sub'>Newer company: less history, so treat this as rougher.</div>" if cd["short_history"] else ""
         return (f"<div class='card'><div class='top'><span class='tk'>{'★ ' if cd['holding'] else ''}{e(cd['ticker'])}</span>"
-                f"<span class='px'>{money(cd['price'])}</span></div>{_badge(cd)}"
-                + "".join(f"<div class='row'><b>{k}</b>{v}</div>" for k, v in rows) + extra + "</div>")
+                f"<span class='px'>{money(cd['price'])}</span></div><div class='nm'>{e(cd['name'])}</div>"
+                f"{_vbadge(ck, True)}{_tbadge(cd)}<div class='reason'>{e(ck['reason'])}</div>{areas}{watch}"
+                f"<details><summary>Price, trend &amp; normal moves</summary>{prices}</details>{short}</div>")
 
     def mini(cd):
-        age = e(cd.get("age_short", ""))
-        earn = "<br>⚠️ earnings" if cd["earn_date"] is not None and cd["earn_days"] <= 5 else ""
-        return (f"<details class='mini-wrap'><summary class='mini'><span><span class='tk'>{e(cd['ticker'])}</span> "
-                f"{_badge(cd)}</span><span class='r'>{money(cd['price'])}<br>{cd['ret_5']:+.1%} wk"
-                f"{' · trend ' + age if age else ''}{earn}</span></summary>{full_card(cd)}</details>")
+        return (f"<details><summary class='mini'><span><span class='tk'>{e(cd['ticker'])}</span> "
+                f"{_vbadge(cd['check'])}</span><span class='r'>{money(cd['price'])}<br>{cd['ret_5']:+.1%} wk · "
+                f"{cd['arrow']}</span></summary>{full_card(cd)}</details>")
 
+    order = {"avoid": 0, "trim": 1, "watch": 2, "hold": 3, "unknown": 4}
     holds = [c for c in cards if c["holding"]]
-    rest = [c for c in cards if not c["holding"]]
-    ups = sum(1 for c in rest + holds if c.get("trend") == 1)
-    banner = ("<div class='note'><b>SYNTHETIC TEST DATA.</b> Not real prices.</div>" if synthetic else "")
+    rest = sorted([c for c in cards if not c["holding"]], key=lambda c: (order[c["check"]["verdict"]], c["ticker"]))
+    counts = {k: sum(1 for c in cards if c["check"]["verdict"] == k) for k in order}
+    banner = "<div class='note'><b>SYNTHETIC TEST DATA.</b> Not real companies.</div>" if synthetic else ""
+    rules = "".join(f"<div class='row'><b>{e(q)}</b>{e(a)}</div>" for q, a in SELL_RULES)
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>My Stocks</title><style>{CSS}</style></head><body><main>
-<h1>Your stocks, in plain English</h1>
-<div class="sub">As of the {asof} close · updated {now} · not investment advice</div>
+<h1>Your long-term stock checkup</h1>
+<div class="sub">Prices as of the {asof} close · checked {now} · not investment advice</div>
 {banner}
-<h2>THE MARKET RIGHT NOW</h2>
+<a class="refresh" href="{e(refresh_url)}">🔄 Refresh now</a>
+<div class="sub" style="text-align:center">Opens GitHub: tap <b>Run workflow</b>, then the green <b>Run workflow</b>.
+Come back in ~5 minutes and reload this page.</div>
+<h2>THE MARKET</h2>
 <div class="card">
 <div class="row"><b>Stock market (SPY)</b>{market['spy_trend']}, {market['spy_week']:+.1%} this week</div>
 <div class="row"><b>Chip stocks (SMH)</b>{market['chips_week']:+.1%} this week</div>
 <div class="row"><b>Mood (VIX fear gauge {market['vix']:.0f})</b>{market['mood']}</div>
-<div class="row"><b>Your list</b>{ups} of {len(cards)} stocks are in an uptrend</div>
+<div class="row"><b>Your list</b>{counts['hold']} Hold · {counts['watch']} Watch · {counts['trim']} Trim · {counts['avoid']} Avoid adding</div>
 </div>
 <h2>YOUR HOLDINGS</h2>
 {''.join(full_card(c) for c in holds)}
 <h2>EVERYTHING ELSE (TAP TO OPEN)</h2>
 <div class="card">{''.join(mini(c) for c in rest)}</div>
-<h2>WHAT THE HISTORY SAYS</h2>
-<div class="note">{e(history_sentence(hist)).replace('**', '')}</div>
-<details><summary>What do these words mean?</summary><div class="card">
-<div class="row"><b>Uptrend / downtrend</b>Whether the stock's average price over the last ~2½ months is above or below
-its average over the last ~10 months. It changes slowly, every few months.</div>
-<div class="row"><b>Dipping / bouncing</b>A short-term move against the bigger trend. Dips inside an uptrend are common
-and often don't end it.</div>
-<div class="row"><b>Normal week</b>How much this stock usually moves in a week. Bigger than that is unusual; twice that is rare.</div>
-<div class="row"><b>How wild</b>Calm (under ±4% a week), Normal (±4–7%), Wild (±7–11%), Very wild (more).</div>
-<div class="row"><b>Earnings</b>The company's quarterly results. The stock often jumps or drops a lot the next day.</div>
+<h2>RULES OF THUMB</h2>
+<div class="card">{rules}</div>
+<details><summary>How does the checkup work?</summary><div class="card">
+<div class="row"><b>What it is</b>A checklist that long-term investors commonly use, applied the same way to every
+company. It is not a crystal ball: free financial history is too short to prove it works, so read the reasons, not just the label.</div>
+<div class="row"><b>Money safety</b>Debt compared with yearly earnings, whether profits cover interest, how long the cash lasts.</div>
+<div class="row"><b>Growth</b>Revenue now vs a year ago, and whether profit margins are improving.</div>
+<div class="row"><b>Price vs value</b>How much you pay per $1 of yearly sales, compared with the other stocks on your list.</div>
+<div class="row"><b>Insiders &amp; big funds</b>From official SEC filings: executives buying or selling their own
+company's shares, and whether the 10 biggest funds added or cut (reported ~6 weeks late).</div>
+<div class="row"><b>Labels</b>Hold = healthy, keep it. Watch closely = some warning signs. Consider trimming = the
+price ran far ahead of the business. Avoid adding more = a serious debt or cash risk.</div>
+<div class="row"><b>Price trend</b>{e(history_sentence(hist))}</div>
+<div class="row"><b>Data</b>Yahoo Finance (prices, company financials) and SEC filings via Yahoo (insiders, funds). Free, no account.</div>
 </div></details>
-<p class="sub">{e(model_line)} · <a href="report.html">Model test results (advanced)</a></p>
+<p class="sub">{e(model_line)} · <a href="report.html">Short-term model test results (advanced)</a></p>
 </main></body></html>"""
