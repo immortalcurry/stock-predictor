@@ -1,6 +1,6 @@
 # Your long-term stock checkup: 2026-12-11 close
 
-_Updated 2026-12-12 07:57 UTC. Not investment advice. [🔄 Refresh now](https://github.com/immortalcurry/stock-predictor/actions/workflows/daily-predict.yml) (tap **Run workflow**, wait ~5 minutes)._
+_Updated 2026-12-12 08:01 UTC. Not investment advice. [🔄 Refresh now](https://github.com/immortalcurry/stock-predictor/actions/workflows/daily-predict.yml) (tap **Run workflow**, wait ~5 minutes)._
 
 **Market:** uptrend, -3.1% this week · chips -3.1% · mood: Nervous (VIX 23)
 
@@ -10,7 +10,7 @@ $84.29 · 🔴 ⬇ downtrend, still going · last 5 days -17.1%
 
 **Why:** The debt and cash situation is the main risk. If you own it, keep the position small enough that a big drop wouldn't hurt you, and don't add more until this improves.
 
-- ❌ **Money safety (debt & cash)** Debt minus cash is $8.7B, about 14.2 years of its yearly earnings (very high). Operating profit covers its interest bill only 0.0× (under 1.5× is risky; interest is $337M a year). Burning cash: at this pace its cash lasts about 4 months, so it will likely need to borrow more or sell new shares (which dilutes owners).
+- ❌ **Money safety (debt & cash)** Debt minus cash is $8.7B, about 14.2 years of its yearly earnings (very high). It doesn't make an operating profit yet, so it can't pay its $337M yearly interest bill from profits. Burning cash: at this pace its cash lasts about 4 months, so it will likely need to borrow more or sell new shares (which dilutes owners).
 - ✅ **Is the business growing?** Revenue is growing fast: +571% vs a year ago. Profit margin improving (-89% → 5%).
 - ✅ **What insiders & big funds are doing** 1 insider bought $255,050 of shares with their own money in the last 6 months (usually a good sign). Insiders sold $192M in 6 months (0.78% of the company). Routine for tech companies, which pay staff in stock. Of its 10 biggest fund holders, 7 added shares and 3 cut back (filings as of 2026-09-30, reported about 6 weeks late).
 - ➖ **Is the price expensive?** You pay about $16 for each $1 of yearly sales, vs $8 for a typical stock on your list. About normal for this group.
@@ -22,7 +22,7 @@ $40.75 · 🔴 ⬇ downtrend, still going · last 5 days -15.0%
 
 **Why:** The debt and cash situation is the main risk. If you own it, keep the position small enough that a big drop wouldn't hurt you, and don't add more until this improves.
 
-- ❌ **Money safety (debt & cash)** Debt minus cash is $62.0B, about 11.9 years of its yearly earnings (very high). Operating profit covers its interest bill only 0.0× (under 1.5× is risky; interest is $2.4B a year). Burning cash: at this pace its cash lasts about 3 months, so it will likely need to borrow more or sell new shares (which dilutes owners). Debt grew +252% in a year, faster than revenue (+168%).
+- ❌ **Money safety (debt & cash)** Debt minus cash is $62.0B, about 11.9 years of its yearly earnings (very high). It doesn't make an operating profit yet, so it can't pay its $2.4B yearly interest bill from profits. Burning cash: at this pace its cash lasts about 3 months, so it will likely need to borrow more or sell new shares (which dilutes owners). Debt grew +252% in a year, faster than revenue (+168%).
 - ✅ **Is the business growing?** Revenue is growing fast: +168% vs a year ago.
 - ➖ **What insiders & big funds are doing** Insiders sold $1.1B in 6 months (5.0% of the company). That's a lot. Of its 10 biggest fund holders, 8 added shares and 1 cut back (filings as of 2026-09-30, reported about 6 weeks late).
 - ➖ **Is the price expensive?** You pay about $9 for each $1 of yearly sales, vs $8 for a typical stock on your list. About normal for this group.
@@ -73,7 +73,7 @@ $40.75 · 🔴 ⬇ downtrend, still going · last 5 days -15.0%
 
 # Details for the curious: model numbers, 2026-12-11 close
 
-_Generated 2026-12-12 07:57 UTC. Covers the next 5 trading days. Model: Logistic regression, trained 2026-12-06._
+_Generated 2026-12-12 08:01 UTC. Covers the next 5 trading days. Model: Logistic regression, trained 2026-12-06._
 
 > **Honesty check on direction (P(up)):** No reliable edge. The model is not distinguishable from a coin flip / simple baselines once you account for noise.
 
