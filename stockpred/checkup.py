@@ -81,9 +81,13 @@ def money_safety(f):
             watch.append("debt coming down relative to earnings")
     if ebit is not None and interest and interest > 0 and net > 0:
         cover = ebit / interest
-        if cover < 1.5:
+        if cover <= 0:
             score -= 1
-            why.append(f"Operating profit covers its interest bill only {max(cover, 0):.1f}× "
+            why.append(f"It doesn't make an operating profit yet, so it can't pay its {big_money(interest)} "
+                       f"yearly interest bill from profits.")
+        elif cover < 1.5:
+            score -= 1
+            why.append(f"Operating profit covers its interest bill only {cover:.1f}× "
                        f"(under 1.5× is risky; interest is {big_money(interest)} a year).")
     if fcf is not None and fcf < 0 and cash:
         months = cash / (-fcf) * 12
