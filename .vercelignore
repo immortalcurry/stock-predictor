@@ -1,0 +1,11 @@
+# Only the phone app (docs/) and the refresh function (api/) go to Vercel.
+data
+models
+stockpred
+*.py
+requirements.txt
+paper_log.csv
+LATEST.md
+REPORT.md
+config.toml
+.github

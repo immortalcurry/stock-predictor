@@ -23,7 +23,7 @@ import pandas as pd
 from stockpred.config import ROOT, load_config
 from stockpred.features import build_panel
 from stockpred.models import predict_all
-from stockpred import checkup, fundamentals, simple
+from stockpred import checkup, fundamentals, research, simple, webapp
 
 LOG_PATH = ROOT / "paper_log.csv"
 LOG_COLUMNS = ["logged_at_utc", "asof_date", "ticker", "is_holding", "p_up", "q10", "q50", "q90",
@@ -175,11 +175,20 @@ def main():
     cards.sort(key=lambda c: (order.get(c["ticker"], 99), -c.get("trend", 0), c["ticker"]))
     market = simple.market_weather(prices)
     simple_md = simple.render_markdown(cards, market, hstats, asof, args.synthetic, refresh_url)
-    (ROOT / "docs").mkdir(exist_ok=True)
-    (ROOT / "docs" / "index.html").write_text(simple.render_html(
-        cards, market, hstats, asof, args.synthetic, refresh_url,
-        f"Short-term model: {b['verdict']['headline']}"))
-    print("Wrote docs/index.html (the phone page)")
+    # The phone app: a static page (docs/index.html, app.js) that reads docs/data.json
+    print("Testing turning-point warning signs and safety lines on past data...")
+    study = research.run_all(prices, pool)
+    tp, sf = study["turning"], study["safety"]
+    if tp:
+        print(f"  Warning signs useful? {'yes' if tp['useful'] else 'no'} "
+              f"(sharp-drop rate {tp['base_rate']:.0%} overall; by signs: "
+              + ", ".join(f"{x['signs']}: {x['gave_back']:.0%}" for x in tp['by_signs'] if x['n']) + ")")
+    if sf:
+        print(f"  Safety line width picked on older data: {sf['pick_m']} typical months")
+    data = webapp.build(cards, out.to_dict("records"), prices, market, hstats, study, asof,
+                        args.synthetic, f"Short-term model: {b['verdict']['headline']}", repo, cfg["groups"])
+    size = webapp.write(ROOT / "docs" / "data.json", data)
+    print(f"Wrote docs/data.json ({size / 1024:.0f} KB) for the phone app")
 
     # ------------------------------------------------------------ LATEST.md
     write_latest_md(out, b, asof, args.synthetic, simple_md)

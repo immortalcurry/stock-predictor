@@ -8,6 +8,22 @@ big-tech stocks:
 - **Ranking:** P(beats peers), the probability the stock does better than the typical stock among ~100 chip/tech names
 - **Size:** a range of 10th / 50th / 90th percentiles, e.g. "-5% to +7%, middle +1%"
 
+> **v4: the phone app.** The main thing to open is now the **My Stocks app**, hosted on
+> Vercel (free) so it opens as a normal website, not GitHub. Add it to your home screen and it
+> runs full screen like an app. It has:
+> - **My stocks:** one clear instruction per stock ("Keep holding", "Keep, but don't buy more",
+>   "Below your safety line: sell"), a price chart, and your own **safety line** and **profit
+>   targets** once you type in your buy price. Positions are saved only in your phone's browser,
+>   never uploaded (this repo is public).
+> - **Turning-point check:** when a stock has climbed off a low, it shows the warning signs
+>   (overheated, stretched, losing steam) and how often a sharp drop followed in 15 years of
+>   history, plus an honest verdict on whether those signs actually work.
+> - **Refresh button** that starts the update without opening GitHub (via `api/refresh.js`;
+>   needs a `GITHUB_TOKEN` env var in Vercel, see "Vercel setup" below).
+>
+> Code: `stockpred/research.py` (the turning-point and safety-line tests), `stockpred/webapp.py`
+> (writes `docs/data.json`), `docs/index.html` + `docs/app.js` (the app), `api/refresh.js`.
+
 It runs entirely on GitHub Actions, so you don't need a laptop. You read the results on your phone:
 
 | What | Where |
@@ -237,3 +253,22 @@ python score_log.py
   missing (shown as "unknown").
 - The backtest assumes you trade at the close the signal is computed on; in reality you'd get the next open.
 - No taxes, and no extra slippage for very volatile names.
+
+
+---
+
+## Vercel setup (the phone app)
+
+The Vercel project is linked to this repo, so every push (including each refresh's results)
+redeploys the site automatically. It serves `docs/` plus the `api/` function, per `vercel.json`.
+
+**Turning on the Refresh button** (one time, free):
+1. On GitHub: profile picture → **Settings** → **Developer settings** → **Personal access tokens**
+   → **Fine-grained tokens** → **Generate new token**.
+2. Name it `my-stocks-refresh`, set an expiration (up to 1 year), **Repository access: Only
+   select repositories → stock-predictor**.
+3. Under **Permissions → Repository permissions**, set **Actions: Read and write**. Leave everything else as is. **Generate token** and copy it.
+4. On Vercel: the project → **Settings** → **Environment Variables** → add `GITHUB_TOKEN` with
+   the token as its value (Production), save, then **Deployments → ⋯ → Redeploy**.
+
+Without the token the app still works; the button just opens the GitHub run page instead.

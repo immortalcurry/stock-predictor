@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "docs",
+  "headers": [
+    { "source": "/data.json", "headers": [{ "key": "cache-control", "value": "no-cache" }] },
+    { "source": "/sw.js", "headers": [{ "key": "cache-control", "value": "no-cache" }] }
+  ]
+}
