@@ -3,7 +3,7 @@
 "use strict";
 
 const POS_KEY = "mystocks.positions.v1";
-const WIDTH_KEY = "mystocks.width.v1";
+const LINE_KEY = "mystocks.line.v1";
 const TAB_KEY = "mystocks.tab.v1";
 let D = null;                 // data.json
 let tab = load(TAB_KEY, "mine");
@@ -31,7 +31,17 @@ function ago(iso) {
   if (m < 48 * 60) return Math.round(m / 60) + " h ago"; return Math.round(m / 1440) + " days ago";
 }
 const stock = (t) => D.stocks.find((s) => s.ticker === t);
-const widthM = () => load(WIDTH_KEY, null) ?? D.research?.safety?.pick_m ?? 2.0;
+const LINE_RULES = {
+  trail_pct15: "15% below the high", trail_pct25: "25% below the high",
+  "trail_m1.5": "1.5 typical months below the high", "trail_m2.0": "2 typical months below the high",
+  "trail_m2.5": "2.5 typical months below the high", "trail_m3.0": "3 typical months below the high",
+};
+const pickedRule = () => D.research?.safety?.pick || "trail_pct25";
+const lineRule = () => { const k = load(LINE_KEY, null); return LINE_RULES[k] ? k : pickedRule(); };
+/** Safety-line price for a given high and typical-month move, under rule k. */
+function lineFrom(peak, month, k = lineRule()) {
+  return k.startsWith("trail_pct") ? peak * (1 - parseFloat(k.slice(9)) / 100) : peak * Math.exp(-parseFloat(k.slice(7)) * month);
+}
 
 function myTickers() {
   const own = Object.keys(positions).filter((t) => stock(t));
@@ -61,19 +71,19 @@ function plan(s, p) {
   const month = volMonthAt(closes, i0) ?? s.turning?.month ?? (s.typical_week || 0.05) * Math.sqrt(21 / 5);
   let peak = p.price, peakDate = p.date;
   for (let k = i0; k < closes.length; k++) if (closes[k] != null && closes[k] > peak) { peak = closes[k]; peakDate = dates[k]; }
-  const m = widthM();
-  const line = peak * Math.exp(-m * month);
+  const rule = lineRule();
+  const line = lineFrom(peak, month, rule);
   const t1 = p.price * Math.exp(2 * month), t2 = p.price * Math.exp(4 * month);
   // Days the price closed below the line since buying (rule would have said sell)
   let brokeOn = null, pk = p.price;
   for (let k = i0; k < closes.length; k++) {
     const c = closes[k]; if (c == null) continue;
     pk = Math.max(pk, c);
-    if (c < pk * Math.exp(-m * month)) { brokeOn = dates[k]; break; }
+    if (c < lineFrom(pk, month, rule)) { brokeOn = dates[k]; break; }
   }
   const price = s.price;
   return {
-    month, peak, peakDate, line, t1, t2, m, beforeData, brokeOn,
+    month, peak, peakDate, line, t1, t2, rule, beforeData, brokeOn,
     gain: price / p.price - 1, value: price * (p.shares || 0), cost: p.price * (p.shares || 0),
     toLine: line / price - 1,
   };
@@ -215,7 +225,6 @@ function turningSection(s) {
 function positionSection(s, p, pl) {
   if (editing === s.ticker) return positionForm(s, p);
   if (!p) return `<button class="btn wide" data-edit="${s.ticker}">＋ Add my buy price to get a safety line</button>`;
-  const m = pl.m;
   return `<div class="sec"><div class="sec-t">🛟 My position</div>
     <div class="facts">
       <div class="fact"><b>Bought</b><span>${money(p.price)}</span><small>${fmtDate(p.date)}${p.shares ? ` · ${p.shares} sh` : ""}</small></div>
@@ -223,7 +232,7 @@ function positionSection(s, p, pl) {
       <div class="fact"><b>Safety line</b><span style="color:var(--s-safe)">${money(pl.line)}</span><small>${pctAbs(pl.toLine)} below today · sell if it closes under</small></div>
       <div class="fact"><b>Profit plan</b><span>${money(pl.t1)} / ${money(pl.t2)}</span><small>sell ⅓ at each (${pct(pl.t1 / p.price - 1)} / ${pct(pl.t2 / p.price - 1)})</small></div>
     </div>
-    <p class="hint">The safety line sits ${m} "typical months" (${pctAbs(1 - Math.exp(-m * pl.month))}) below the highest close since you bought (${money(pl.peak)}), and only ever moves up.${pl.beforeData ? " You bought before the data here starts, so the highest point is counted from 2 years ago." : ""}${pl.brokeOn && s.price >= pl.line ? ` It was broken once already, on ${shortDate(pl.brokeOn)}.` : ""}</p>
+    <p class="hint">Your safety line is ${LINE_RULES[pl.rule]} (${pctAbs(1 - pl.line / pl.peak)} below ${money(pl.peak)}, the highest close since you bought) and only ever moves up. Change it in Learn.${pl.beforeData ? " You bought before the data here starts, so the highest point is counted from 2 years ago." : ""}${pl.brokeOn && s.price >= pl.line ? ` It was broken once already, on ${shortDate(pl.brokeOn)}.` : ""}</p>
     <button class="btn" data-edit="${s.ticker}">Edit position</button></div>`;
 }
 
@@ -313,27 +322,27 @@ function pageWatch() {
 }
 
 function pageLearn() {
-  const S = D.research?.safety, T = D.research?.turning, m = widthM();
-  const names = { hold: "Just hold 1 year", "trail_m1.5": "Safety line, tight (1.5)", "trail_m2.0": "Safety line, medium (2)", "trail_m2.5": "Safety line, wide (2.5)", "trail_m3.0": "Safety line, very wide (3)", trail_pct15: "Simple 15% stop", trail_pct25: "Simple 25% stop", staged: "Profit plan + line (2.5)" };
+  const S = D.research?.safety, T = D.research?.turning, rule = lineRule(), picked = pickedRule();
+  const names = { hold: "Just hold 1 year", "trail_m1.5": "Safety line, tight (1.5)", "trail_m2.0": "Safety line, medium (2)", "trail_m2.5": "Safety line, wide (2.5)", "trail_m3.0": "Safety line, very wide (3)", trail_pct15: "15% below the high", trail_pct25: "25% below the high", staged: "Profit plan + line (2.5)" };
   const safetyTable = (P) => `<div class="tbl"><table><tr><th>Rule</th><th>Typical</th><th>Bad case</th><th>Lost 30%+</th><th>Sold early*</th></tr>
-    ${Object.keys(names).filter((k) => P[k]).map((k) => `<tr><td>${names[k]}${k === "trail_m" + m.toFixed(1) ? " ◀" : ""}</td><td>${pct(P[k].median)}</td><td>${pct(P[k].p10)}</td><td>${pctAbs(P[k].big_loss)}</td><td>${P[k].regret == null ? "–" : pctAbs(P[k].regret * P[k].sold)}</td></tr>`).join("")}</table></div>`;
+    ${Object.keys(names).filter((k) => P[k]).map((k) => `<tr><td>${names[k]}${k === picked ? " ◀" : ""}</td><td>${pct(P[k].median)}</td><td>${pct(P[k].p10)}</td><td>${pctAbs(P[k].big_loss)}</td><td>${P[k].regret == null ? "–" : pctAbs(P[k].regret * P[k].sold)}</td></tr>`).join("")}</table></div>`;
   const signsTable = (rows) => `<div class="tbl"><table><tr><th>Warning signs</th><th>Times</th><th>Sharp drop within 1 month</th><th>Typical next month</th></tr>
     ${rows.filter((r) => r.n).map((r) => `<tr><td>${r.signs} of 3</td><td>${r.n.toLocaleString()}</td><td>${pctAbs(r.gave_back)}</td><td>${pct(r.fwd_1m, 1)}</td></tr>`).join("")}</table></div>`;
-  const widths = [1.5, 2.0, 2.5, 3.0];
   return `<div class="learn">
   <h2>Safety line</h2><div class="card">
     <p><b>What it is:</b> a price under your stock that follows it up but never down. If the stock closes below it, you sell. It's how you "secure the profit" when a stock rises from a low: you don't have to guess the top, you just let the line catch the fall.</p>
-    <p><b>How it's set:</b> ${m} "typical months" below the highest close since you bought. A typical month is this stock's normal one-month move, so a wild stock like CRWV gets a wider line than a calm one like MSFT, and normal wiggles don't shake you out.</p>
-    <p><b>Profit plan:</b> sell a third when you're up 2 typical months, another third at 4, and keep the rest with the safety line.</p>
-    <label class="form"><span class="hint">Line width (yours is saved on this phone)</span>
-      <select id="width">${widths.map((w) => `<option value="${w}" ${w === m ? "selected" : ""}>${w} typical months${w === S?.pick_m ? " (picked by the test)" : ""}</option>`).join("")}</select></label>
+    <p><b>Yours:</b> sell if it closes <b>${LINE_RULES[rule]}</b> (the highest close since you bought). ${rule === picked ? "This is the rule the test picked (below)." : ""}</p>
+    <p class="hint">"Typical month" lines adjust to how wild each stock is: a calm stock like MSFT gets a closer line than a wild one like CRWV. For very wild stocks that line ends up far away, which is why the simple % rule won.</p>
+    <p><b>Profit plan:</b> sell a third when you're up 2 typical months, another third at 4, and keep the rest with the safety line. Locking in part of a gain means a drop can't take all of it.</p>
+    <label class="form"><span class="hint">Change my line (saved on this phone)</span>
+      <select id="width">${Object.entries(LINE_RULES).map(([k, l]) => `<option value="${k}" ${k === rule ? "selected" : ""}>${l}${k === picked ? " (picked by the test)" : ""}</option>`).join("")}</select></label>
   </div>
   ${S ? `<h2>Did it work? (honest test)</h2><div class="card">
-    <p>We pretended to buy ${S.n_stocks} chip and tech stocks on ${S.n_entries.toLocaleString()} different dates since ${S.since.slice(0, 4)}, held up to a year, and compared rules. The width was picked using years before 2022; this is how it did <b>from 2022 on</b>:</p>
+    <p>We pretended to buy ${S.n_stocks} chip and tech stocks on ${S.n_entries.toLocaleString()} different dates since ${S.since.slice(0, 4)}, held up to a year, and compared rules. The default rule was picked using years before 2022 (of the rules that at least halved the chance of a 30%+ loss, the one that sold least often); this is how it did <b>from 2022 on</b>:</p>
     ${safetyTable(S.newer)}
-    <p class="hint">Typical = middle result. Bad case = 1 in 10 outcomes was worse than this. *Sold early = it sold, and 3 months later the stock was higher. ◀ = the width picked by the test.</p>
+    <p class="hint">Typical = middle result. Bad case = 1 in 10 outcomes was worse than this. *Sold early = it sold, and 3 months later the stock was higher. ◀ = the rule picked by the test.</p>
     <details><summary>Before 2022</summary>${safetyTable(S.older)}</details>
-    <p><b>What it means:</b> a safety line trades some upside for protection. It cuts the chance of a big loss, but it also sometimes sells right before a rebound. Just holding looks good here partly because these are today's popular stocks; ones that crashed and vanished aren't in the test.</p></div>` : ""}
+    ${safetyVerdict(S)}</div>` : ""}
   ${T ? `<h2>Can anyone call the turning point?</h2><div class="card">
     <p>We looked at ${T.n.toLocaleString()} days when one of ${T.n_stocks} stocks had climbed well off its 3-month low, and checked three common warning signs: <b>overheated</b> (RSI 70+), <b>stretched</b> (far above the 50-day average) and <b>losing steam</b> (below the 10-day average).</p>
     ${signsTable(T.by_signs)}
@@ -359,12 +368,24 @@ function pageLearn() {
   </div>`;
 }
 
+function safetyVerdict(S) {
+  const k = S.pick || "trail_pct25", N = S.newer, O = S.older;
+  if (!N[k]) return "";
+  const cut = (P) => P.hold.big_loss > 0 ? 1 - P[k].big_loss / P.hold.big_loss : 0;
+  return `<p><b>What it means:</b> on these stocks, <b>just holding beat every safety line</b> on the typical result
+    (${pct(N.hold.median)} vs ${pct(N[k].median)} from 2022 on). What the line buys you is protection from the worst cases:
+    before 2022 it cut the chance of losing 30%+ by ${pctAbs(cut(O))}; from 2022 on, by ${pctAbs(Math.max(0, cut(N)))}${cut(N) < 0.25 ? " (it barely helped in these wild recent years; only tighter lines did)" : ""}.
+    The price: when it sells, the stock is higher 3 months later about ${pctAbs(N[k].regret)} of the time.</p>
+    <p><b>So:</b> use it as insurance for money you can't afford to lose, not as a way to make more. Wider = fewer false alarms, tighter = more protection.
+    And "just holding" looks better here than it really is: these are today's popular stocks, and ones that crashed and vanished aren't in the test.</p>`;
+}
+
 function render() {
   document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === tab));
   $("#asof").textContent = `${fmtDate(D.asof)} close · updated ${ago(D.generated_utc)}`;
   $("#app").innerHTML = tab === "mine" ? pageMine() : tab === "watch" ? pageWatch() : pageLearn();
   drawCharts();
-  const w = $("#width"); if (w) w.onchange = () => { save(WIDTH_KEY, +w.value); };
+  const w = $("#width"); if (w) w.onchange = () => { save(LINE_KEY, w.value); render(); };
   const cl = $("#clear"); if (cl) cl.onclick = () => { if (confirm("Delete all saved positions on this phone?")) { positions = {}; save(POS_KEY, positions); render(); } };
 }
 

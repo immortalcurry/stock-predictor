@@ -184,7 +184,7 @@ def main():
               f"(sharp-drop rate {tp['base_rate']:.0%} overall; by signs: "
               + ", ".join(f"{x['signs']}: {x['gave_back']:.0%}" for x in tp['by_signs'] if x['n']) + ")")
     if sf:
-        print(f"  Safety line width picked on older data: {sf['pick_m']} typical months")
+        print(f"  Default safety line picked on older data: {sf['pick']}")
     data = webapp.build(cards, out.to_dict("records"), prices, market, hstats, study, asof,
                         args.synthetic, f"Short-term model: {b['verdict']['headline']}", repo, cfg["groups"])
     size = webapp.write(ROOT / "docs" / "data.json", data)

@@ -28,9 +28,9 @@ Two honest tests on ~100 chip/tech stocks over ~15 years of daily prices.
      * Fixed trailing stops of 15% and 25%
      * Profit plan: sell 1/3 at +2 typical months, 1/3 at +4, and keep the
        rest with the safety line
-   The safety-line width shown in the app is picked on the older period only
-   (best balance of typical result and bad-case result), and the newer period is
-   reported as the honest check.
+   The default line shown in the app is picked on the older period only (of the
+   lines that at least halved the chance of a 30%+ loss, the one that sold least
+   often), and the newer period is reported as the honest check.
 
 Caveat that applies to every number here: these are stocks that exist and are
 popular TODAY. Stocks that collapsed and disappeared are missing, which makes
@@ -223,10 +223,17 @@ def safety_line_study(prices, tickers):
         return out
 
     older, newer = summ(df[df["period"] == "older"]), summ(df[df["period"] == "newer"])
-    # Pick the safety-line width on the OLDER period only: the best average of the
-    # typical (median) result and the bad-case (10th percentile) result.
-    pick = max(TRAIL_MS, key=lambda m: older[f"trail_m{m}"]["median"] + older[f"trail_m{m}"]["p10"])
-    return {"older": older, "newer": newer, "all": summ(df), "pick_m": pick,
+    # Pick the default line on the OLDER period only, for the goal "protect my money
+    # without being shaken out by normal swings": among all line rules that cut the
+    # chance of losing 30%+ at least in HALF compared with just holding, the one that
+    # sold least often (fewest false alarms). History of this choice: v4.0 used "best
+    # median + 10th percentile", which picked a line so tight it sold ~90% of the time,
+    # and "widest volatility line" left wild stocks like CRWV with a line 50% below
+    # the price. Both were replaced for those reasons; the 2022+ period stays the check.
+    lines = [f"trail_m{m}" for m in TRAIL_MS] + ["trail_pct15", "trail_pct25"]
+    halved = [k for k in lines if older[k]["big_loss"] <= 0.5 * older["hold"]["big_loss"]]
+    pick = min(halved, key=lambda k: older[k]["sold"]) if halved else "trail_pct15"
+    return {"older": older, "newer": newer, "all": summ(df), "pick": pick,
             "n_entries": int((df["rule"] == "hold").sum()), "n_stocks": int(df["ticker"].nunique()),
             "since": str(df["date"].min().date())}
 
